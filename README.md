@@ -129,6 +129,22 @@ Backend API scenarios were independently tested using Postman.
 - Add filtering by priority and status.
 - Improve loading indicators and error messages.
 - Deploy the application online.
+## Application Screenshots
+
+### 1. Home Page
+![Home Page](screenshots/Home.png)
+
+### 2. Task List
+![Task List](screenshots/Tasks.png)
+
+### 3. Add Task Form
+![Add Task](screenshots/add-tasks.png)
+
+### 4. Postman API Testing
+![Postman Testing](screenshots/Postman.png)
+
+### 5. GitHub Repository
+![GitHub Repository](screenshots/Github.png)
 
 ## 10. Author
 Sujith

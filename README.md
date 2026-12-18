@@ -146,24 +146,21 @@ Backend API scenarios were independently tested using Postman.
 
 ## 10. Application Screenshots
 
-### 1. Home Page
+## Application Screenshots
 
+### 1. Home Page
 ![Home Page](screenshots/Home.png)
 
 ### 2. Task List
-
 ![Task List](screenshots/Tasks.png)
 
 ### 3. Add Task Form
-
 ![Add Task](screenshots/add-tasks.png)
 
 ### 4. Postman API Testing
-
 ![Postman Testing](screenshots/Postman.png)
 
 ### 5. GitHub Repository
-
 ![GitHub Repository](screenshots/Github.png)
 
 ## 11. Author

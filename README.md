@@ -1,11 +1,13 @@
 # Student Task Manager
 
 ## 1. Project Overview
+
 Student Task Manager is a web application developed using the MERN stack. It helps students organize and manage their academic tasks efficiently.
 
 Users can create, view, update, search, complete, and delete tasks.
 
 ## 2. Features
+
 - Add tasks with title, description, due date, and priority.
 - View all saved tasks.
 - Edit existing tasks.
@@ -15,6 +17,7 @@ Users can create, view, update, search, complete, and delete tasks.
 - Store task information in MongoDB.
 
 ## 3. Technologies Used
+
 - MongoDB – Database
 - Express.js – Backend framework
 - React.js – Frontend library
@@ -40,6 +43,12 @@ StudentTaskManager/
 │   │   └── main.jsx
 │   ├── package.json
 │   └── vite.config.js
+├── screenshots/
+│   ├── Home.png
+│   ├── Tasks.png
+│   ├── add-tasks.png
+│   ├── Postman.png
+│   └── Github.png
 ├── .gitignore
 └── README.md
 ```
@@ -47,6 +56,7 @@ StudentTaskManager/
 ## 5. Installation and Setup
 
 ### Prerequisites
+
 - Node.js and npm
 - MongoDB
 - Visual Studio Code
@@ -102,6 +112,7 @@ Database connection:
 The backend API was tested using Postman.
 
 Test scenarios included:
+
 - Successful task creation.
 - Missing title validation.
 - Invalid priority validation.
@@ -109,6 +120,8 @@ Test scenarios included:
 - Missing due date validation.
 - Invalid task ID.
 - Task not found response.
+- Successful task update.
+- Successful task deletion.
 
 ## 8. CodeZero Usage
 
@@ -125,26 +138,34 @@ CodeZero provided suggestions and identified possible improvements. These activi
 Backend API scenarios were independently tested using Postman.
 
 ## 9. Future Improvements
+
 - Add user authentication.
 - Add filtering by priority and status.
 - Improve loading indicators and error messages.
 - Deploy the application online.
-## Application Screenshots
+
+## 10. Application Screenshots
 
 ### 1. Home Page
+
 ![Home Page](screenshots/Home.png)
 
 ### 2. Task List
+
 ![Task List](screenshots/Tasks.png)
 
 ### 3. Add Task Form
+
 ![Add Task](screenshots/add-tasks.png)
 
 ### 4. Postman API Testing
+
 ![Postman Testing](screenshots/Postman.png)
 
 ### 5. GitHub Repository
+
 ![GitHub Repository](screenshots/Github.png)
 
-## 10. Author
+## 11. Author
+
 Sujith

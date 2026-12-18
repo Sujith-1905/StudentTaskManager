@@ -10,6 +10,7 @@ function App() {
   const [priority, setPriority] = useState("Medium");
   const [search, setSearch] = useState("");
   const [editId, setEditId] = useState(null);
+  const [editStatus, setEditStatus] = useState("Pending");
 
   const API = "http://localhost:5000/api/tasks";
 
@@ -17,6 +18,11 @@ function App() {
   const fetchTasks = async () => {
     try {
       const response = await fetch(API);
+
+      if (!response.ok) {
+        throw new Error("Unable to fetch tasks");
+      }
+
       const data = await response.json();
       setTasks(data);
     } catch (error) {
@@ -33,12 +39,17 @@ function App() {
     e.preventDefault();
 
     const taskData = {
-      title,
+      title: title.trim(),
       description,
       dueDate,
       priority,
-      status: "Pending"
+      status: editId ? editStatus : "Pending"
     };
+
+    if (!taskData.title) {
+      alert("Please enter a task title");
+      return;
+    }
 
     try {
       const url = editId ? `${API}/${editId}` : API;
@@ -53,7 +64,8 @@ function App() {
       });
 
       if (!response.ok) {
-        throw new Error("Unable to save task");
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Unable to save task");
       }
 
       alert(editId ? "Task updated!" : "Task added!");
@@ -63,8 +75,9 @@ function App() {
       setDueDate("");
       setPriority("Medium");
       setEditId(null);
+      setEditStatus("Pending");
 
-      fetchTasks();
+      await fetchTasks();
     } catch (error) {
       alert(error.message);
     }
@@ -73,6 +86,7 @@ function App() {
   // Edit task
   const editTask = (task) => {
     setEditId(task._id);
+    setEditStatus(task.status);
     setTitle(task.title);
     setDescription(task.description);
     setDueDate(task.dueDate.substring(0, 10));
@@ -91,10 +105,11 @@ function App() {
       });
 
       if (!response.ok) {
-        throw new Error("Unable to delete task");
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Unable to delete task");
       }
 
-      fetchTasks();
+      await fetchTasks();
     } catch (error) {
       alert(error.message);
     }
@@ -114,17 +129,19 @@ function App() {
       });
 
       if (!response.ok) {
-        throw new Error("Unable to update status");
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Unable to update status");
       }
 
-      fetchTasks();
+      await fetchTasks();
     } catch (error) {
       alert(error.message);
     }
   };
 
+  // Search tasks
   const filteredTasks = tasks.filter((task) =>
-    task.title.toLowerCase().includes(search.toLowerCase())
+    task.title.toLowerCase().includes(search.trim().toLowerCase())
   );
 
   return (
